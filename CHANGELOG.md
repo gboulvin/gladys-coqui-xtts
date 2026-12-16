@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
 ### Added
 
 - First version of the Coqui XTTS integration: local text-to-speech provider (`type: "tts"`) with voice cloning, backed by your own XTTS server (xtts-api-server compatible), with a "Test the XTTS server" action.
@@ -19,4 +21,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather provider, scene triggers/actions and widgets (a TTS provider has no use for them).
 
-[Unreleased]: https://github.com/gboulvin/gladys-coqui-xtts/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-coqui-xtts/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-coqui-xtts/releases/tag/v1.1.0
