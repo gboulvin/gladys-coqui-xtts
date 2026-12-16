@@ -1,179 +1,150 @@
 {
   "manifest_version": 1,
-  "type": "device",
+  "type": "tts",
   "name": "Coqui XTTS",
   "description": {
-    "en": "Clonage de voix local (GPU)",
-    "fr": "Intégration Coqui XTTS pour Gladys Assistant.",
-    "de": "Coqui XTTS-Integration für Gladys Assistant.",
-    "es": "Integración de Coqui XTTS para Gladys Assistant."
+    "en": "Local voice cloning text-to-speech on your GPU",
+    "fr": "Synthèse vocale locale avec clonage de voix (GPU)",
+    "de": "Lokale Sprachsynthese mit Stimmklonen (GPU)",
+    "es": "Síntesis de voz local con clonación de voz (GPU)"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-coqui-xtts:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-coqui-xtts/main/cover.png",
   "categories": ["assistants"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Point Gladys to your own Coqui XTTS server (xtts-api-server). Everything stays on your network.",
+        "fr": "Indiquez votre serveur Coqui XTTS (xtts-api-server). Tout reste sur votre réseau.",
+        "de": "Geben Sie Ihren eigenen Coqui-XTTS-Server (xtts-api-server) an. Alles bleibt in Ihrem Netzwerk.",
+        "es": "Indique su propio servidor Coqui XTTS (xtts-api-server). Todo permanece en su red."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/daswer123/xtts-api-server",
+          "label": {
+            "en": "XTTS API server",
+            "fr": "Serveur XTTS API",
+            "de": "XTTS-API-Server",
+            "es": "Servidor XTTS API"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "server_url",
+      "type": "string",
+      "label": {
+        "en": "Server URL",
+        "fr": "URL du serveur",
+        "de": "Server-URL",
+        "es": "URL del servidor"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Address of the XTTS server on your network.",
+        "fr": "Adresse du serveur XTTS sur votre réseau.",
+        "de": "Adresse des XTTS-Servers in Ihrem Netzwerk.",
+        "es": "Dirección del servidor XTTS en su red."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "placeholder": {
+        "en": "e.g. http://192.168.1.20:8020",
+        "fr": "ex. http://192.168.1.20:8020",
+        "de": "z. B. http://192.168.1.20:8020",
+        "es": "p. ej. http://192.168.1.20:8020"
+      },
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "default": "http://localhost:8020"
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "key": "speaker",
+      "type": "string",
+      "label": {
+        "en": "Voice",
+        "fr": "Voix",
+        "de": "Stimme",
+        "es": "Voz"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "Name of the cloned voice (sample stored on the server).",
+        "fr": "Nom de la voix clonée (échantillon stocké sur le serveur).",
+        "de": "Name der geklonten Stimme (auf dem Server gespeichert).",
+        "es": "Nombre de la voz clonada (muestra guardada en el servidor)."
+      },
+      "placeholder": {
+        "en": "e.g. default",
+        "fr": "ex. default",
+        "de": "z. B. default",
+        "es": "p. ej. default"
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": "default"
+    },
+    {
+      "key": "language",
+      "type": "string",
+      "label": {
+        "en": "Fallback language",
+        "fr": "Langue par défaut",
+        "de": "Standardsprache",
+        "es": "Idioma predeterminado"
+      },
+      "description": {
+        "en": "XTTS language code used when Gladys sends none (en, fr, de, es...).",
+        "fr": "Code de langue XTTS utilisé si Gladys n'en envoie pas (en, fr, de, es...).",
+        "de": "XTTS-Sprachcode, falls Gladys keinen sendet (en, fr, de, es ...).",
+        "es": "Código de idioma XTTS si Gladys no envía ninguno (en, fr, de, es...)."
+      },
+      "placeholder": {
+        "en": "e.g. en",
+        "fr": "ex. fr",
+        "de": "z. B. de",
+        "es": "p. ej. es"
+      },
+      "required": false,
+      "default": "en"
+    },
+    {
+      "key": "timeout_seconds",
+      "type": "number",
+      "label": {
+        "en": "Timeout (s)",
+        "fr": "Délai maximal (s)",
+        "de": "Zeitlimit (s)",
+        "es": "Tiempo máximo (s)"
+      },
+      "description": {
+        "en": "How long to wait for the server (5 to 28 seconds).",
+        "fr": "Temps d'attente du serveur (5 à 28 secondes).",
+        "de": "Wartezeit auf den Server (5 bis 28 Sekunden).",
+        "es": "Tiempo de espera del servidor (5 a 28 segundos)."
+      },
+      "required": false,
+      "default": 25,
+      "min": 5,
+      "max": 28
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_server",
+      "label": {
+        "en": "Test the XTTS server",
+        "fr": "Tester le serveur XTTS",
+        "de": "XTTS-Server testen",
+        "es": "Probar el servidor XTTS"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
-    }
-  ],
-  "scene_triggers": [
-    {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
-      "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
-      },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
-        }
-      ],
-      "variables": [
-        {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
-        }
-      ]
-    }
-  ],
-  "scene_actions": [
-    {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
-      },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
-        }
-      ]
-    }
-  ],
-  "widgets": [
-    {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
-      },
-      "icon": "activity",
-      "action_timeout_seconds": 15
     }
   ]
 }

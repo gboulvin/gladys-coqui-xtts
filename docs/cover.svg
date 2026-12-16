@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1464"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <g fill="none" stroke="#fbbf24" stroke-width="14" stroke-linecap="round">
+    <path d="M150 267v0"/>
+    <path d="M200 227v80"/>
+    <path d="M250 187v160"/>
+    <path d="M300 147v240"/>
+    <path d="M350 207v120"/>
+    <path d="M400 167v200"/>
+    <path d="M450 217v100"/>
+    <path d="M500 187v160"/>
+    <path d="M550 237v60"/>
+    <path d="M600 252v30"/>
+  </g>
+  <text x="400" y="440" font-family="DejaVu Sans, Arial, sans-serif" font-size="84" font-weight="700" fill="#fff" text-anchor="middle">Coqui XTTS</text>
+  <text x="400" y="488" font-family="DejaVu Sans, Arial, sans-serif" font-size="28" fill="#ddd6fe" text-anchor="middle">Local voice cloning</text>
+</svg>

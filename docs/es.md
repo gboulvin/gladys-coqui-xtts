@@ -1,21 +1,22 @@
 # Coqui XTTS
 
-Integración de Coqui XTTS para Gladys Assistant.
+Síntesis de voz local con clonación de voz, en su propia GPU.
 
 ## Instalación
 
-1. En Gladys, abra **Integraciones** y luego la tienda de integraciones externas.
-2. Busque **Coqui XTTS** y haga clic en **Instalar**.
-3. Espere a que el contenedor arranque: la integración aparece en la lista.
+1. Ejecute un servidor Coqui XTTS en su red, por ejemplo [xtts-api-server](https://github.com/daswer123/xtts-api-server) (se recomienda una GPU). Ponga la muestra de la voz a clonar en su carpeta de voces.
+2. En Gladys, abra **Integraciones**, luego la tienda de integraciones externas, busque **Coqui XTTS** y haga clic en **Instalar**.
 
 ## Configuración
 
-Abra la pestaña **Configuración** de la integración y rellene los campos solicitados. Cada campo se explica directamente en la pantalla. Guarde: la integración se conecta y muestra su estado.
+Abra la pestaña **Configuración** e indique la **URL del servidor** (p. ej. `http://192.168.1.20:8020`), la **Voz** (nombre de la voz clonada) y un **Idioma predeterminado**. El botón **Probar el servidor XTTS** comprueba la conexión y la voz.
 
 ## Uso
 
-Los dispositivos encontrados por la integración aparecen en Gladys. Puede añadirlos a sus paneles y usarlos en sus escenas.
+En la tarjeta **Voz** de la página Inteligencia artificial de Gladys, seleccione esta integración. Gladys hablará con ella: la acción de escena _reproducir una notificación_ y las respuestas del asistente de voz. Todo permanece en su red. Los textos se limitan a 2000 caracteres y el clip a 5 MB.
+
+Esta integración no tiene dispositivos, disparadores de escena ni widgets: solo aporta la voz.
 
 ## Ayuda
 
-¿Una pregunta o un problema? Pregunte en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abra un issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-coqui-xtts/issues).
+¿Una pregunta o un problema? Pregunte en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abra una issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-coqui-xtts/issues).
