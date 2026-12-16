@@ -1,20 +1,21 @@
 # Coqui XTTS
 
-Clonage de voix local (GPU)
+Local text-to-speech with voice cloning, running on your own GPU.
 
 ## Installation
 
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **Coqui XTTS** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+1. Run a Coqui XTTS server on your network, for example [xtts-api-server](https://github.com/daswer123/xtts-api-server) (a GPU is recommended). Put the sample of the voice to clone in its speakers folder.
+2. In Gladys, open **Integrations**, then the external integrations store, search for **Coqui XTTS** and click **Install**.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in the **Server URL** (e.g. `http://192.168.1.20:8020`), the **Voice** (name of the cloned voice) and a **Fallback language**. Use the **Test the XTTS server** button to check the connection and the voice.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+In the **Voice** card of the Artificial Intelligence page of Gladys, select this integration. Gladys then speaks through it: the _play a notification_ scene action and the voice assistant replies. Everything stays on your network. Texts are limited to 2,000 characters and the clip to 5 MB.
+
+This integration has no devices, scene triggers or dashboard widgets: it only provides the voice.
 
 ## Help
 

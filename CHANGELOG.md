@@ -12,6 +12,11 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Coqui XTTS integration, created from the Gladys JavaScript template.
+- First version of the Coqui XTTS integration: local text-to-speech provider (`type: "tts"`) with voice cloning, backed by your own XTTS server (xtts-api-server compatible), with a "Test the XTTS server" action.
+- Descriptions, settings and documentation in English, French, German and Spanish.
+
+### Removed
+
+- The template's demo devices, weather provider, scene triggers/actions and widgets (a TTS provider has no use for them).
 
 [Unreleased]: https://github.com/gboulvin/gladys-coqui-xtts/commits/main
